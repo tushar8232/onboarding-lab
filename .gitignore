@@ -1,1 +1,18 @@
+Private keys and certificates (explicitly requested)
+*.Key
+pki/private/
+*.pem
+*.p12
 
+Files containing passwords and secerts (explicitly requested)
+*password*
+*secret*
+.env
+*.env
+
+Common Python & OS clutter (recommended for your device-sim/ and attacks/ scripts)
+__pycache__/
+*.py[cod]
+venv/
+.DS_Store
+Thumb.db
