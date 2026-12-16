@@ -16,3 +16,6 @@ __pycache__/
 venv/
 .DS_Store
 Thumb.db
+
+pki/*.key
+broker/passwd

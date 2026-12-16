@@ -1,1 +1,35 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    hostname: mosquitto.lab
+    networks:
+      labnet:
+        aliases:
+          - mosquitto.lab
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./broker:/mosquitto/config
+      - ./pki:/mosquitto/certs
 
+  thingsboard:
+    image: thingsboard/tb-postgres:latest
+    container_name: thingsboard
+    networks:
+      - labnet
+    ports:
+      - "8080:9090"
+    environment:
+      - TB_QUEUE_TYPE=in-memory
+    volumes:
+      - tb-data:/data
+      - tb-logs:/var/log/thingsboard
+
+networks:
+  labnet:
+    driver: bridge
+
+volumes:
+  tb-data:
+  tb-logs:
